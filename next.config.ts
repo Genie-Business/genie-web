@@ -18,6 +18,7 @@ const contentSecurityPolicy = `
   style-src 'self' 'unsafe-inline' fonts.googleapis.com;
   img-src 'self' data: blob:;
   font-src 'self' data: fonts.gstatic.com;
+  media-src 'self' d8j0ntlcm91z4.cloudfront.net;
   connect-src 'self';
   frame-ancestors 'none';
 `
