@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 84px;
+}
+
+* {
+  scroll-behavior: auto;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis owns smooth scrolling; native is turned off to avoid double-handling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+body {
+  @apply bg-paper text-slate-heading antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background-color: theme("colors.teal.400");
+  color: theme("colors.ink.DEFAULT");
+}
+
+/* Visible keyboard focus everywhere — accessibility floor from the frontend
+   design skill; never remove outline without replacing it. */
+:focus-visible {
+  outline: 2px solid theme("colors.teal.400");
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect reduced motion system-wide. Components also check this in JS
+   before starting GSAP/Three.js timelines, but this catches any purely
+   CSS-driven animation utility too. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+}
+
+/* Reveal-on-scroll base state; Reveal.tsx toggles .is-visible via
+   IntersectionObserver. Defined once here instead of per-component so
+   every section shares the same motion grammar. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s theme("transitionTimingFunction.out-expo"),
+    transform 0.8s theme("transitionTimingFunction.out-expo");
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle circuit-grid texture used behind light hero/CTA sections —
+   reinforces the "futuristic tech" brief without needing an image asset.
+   Tuned for visibility on white/paper backgrounds. */
+.bg-circuit-grid {
+  background-image: linear-gradient(rgba(11, 32, 36, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 32, 36, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.mask-radial-fade {
+  mask-image: radial-gradient(ellipse 65% 65% at 68% 38%, black 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at 68% 38%, black 0%, transparent 72%);
+}
+
+/* Glassmorphism surface — redefined for the white theme. Reads best over a
+   soft gradient/colour patch rather than flat white, so components that use
+   it (GlassCard, ContactForm) are paired with a subtle backdrop gradient
+   rather than a plain paper background. */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(11, 32, 36, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 1px 2px rgba(11, 32, 36, 0.04), 0 12px 32px rgba(11, 32, 36, 0.06);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-on-teal {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Scrollbar tuned to brand rather than left as browser-default grey */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: theme("colors.paper.DEFAULT");
+}
+::-webkit-scrollbar-thumb {
+  background: theme("colors.teal.200");
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme("colors.teal.400");
+}

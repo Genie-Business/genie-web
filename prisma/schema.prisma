@@ -1,0 +1,333 @@
+// GenieApps Digital Solutions — data model
+//
+// Implements brief section 9 in full: Users, Roles, Permissions, Pages,
+// Sections, Products, Media, Galleries, BlogPosts, Categories, Tags,
+// Testimonials, FAQs, Careers (Jobs), ContactMessages, SEO, Settings,
+// Navigation.
+//
+// This schema is not yet connected to a live database in this build — see
+// README.md → "What's next: the CMS". The shapes here deliberately mirror
+// src/types/index.ts and src/lib/data/*.ts so that wiring the /admin CMS
+// later is a matter of writing queries against these models, not
+// redesigning the content structure the frontend already renders.
+//
+// Get started:
+//   1. Set DATABASE_URL in .env.local
+//   2. npm run prisma:migrate
+//   3. npm run prisma:studio   (to browse/seed data)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ──────────────────────────────────────────────────────────────
+// Access control
+// ──────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  passwordHash  String?
+  roleId        String
+  role          Role      @relation(fields: [roleId], references: [id])
+  isActive      Boolean   @default(true)
+  lastLoginAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  auditLogs     AuditLog[]
+  blogPosts     BlogPost[]
+
+  @@index([roleId])
+}
+
+model Role {
+  id          String       @id @default(cuid())
+  name        String       @unique // e.g. "Admin", "Editor", "Marketing"
+  description String?
+  permissions Permission[]
+  users       User[]
+  createdAt   DateTime     @default(now())
+}
+
+model Permission {
+  id     String @id @default(cuid())
+  action String // e.g. "pages:write", "blog:publish", "careers:manage"
+  roles  Role[]
+
+  @@unique([action])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  action     String // e.g. "page.update", "product.publish"
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([entityType, entityId])
+}
+
+// ──────────────────────────────────────────────────────────────
+// CMS: pages, sections, navigation, settings, SEO
+// ──────────────────────────────────────────────────────────────
+
+enum PageStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model Page {
+  id        String     @id @default(cuid())
+  slug      String     @unique // e.g. "about", "solar"
+  title     String
+  status    PageStatus @default(DRAFT)
+  sections  Section[]
+  seo       SEO?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Section {
+  id        String   @id @default(cuid())
+  pageId    String
+  page      Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type      String // e.g. "hero", "featureGrid", "testimonialCarousel"
+  order     Int
+  content   Json // structured content matching the section's component props
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([pageId, order])
+}
+
+model Navigation {
+  id       String  @id @default(cuid())
+  label    String
+  href     String
+  order    Int
+  parentId String?
+  parent   Navigation?  @relation("NavChildren", fields: [parentId], references: [id])
+  children Navigation[] @relation("NavChildren")
+
+  @@index([parentId])
+}
+
+model SEO {
+  id              String   @id @default(cuid())
+  pageId          String   @unique
+  page            Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  metaTitle       String?
+  metaDescription String?
+  canonicalUrl    String?
+  ogImageId       String?
+  ogImage         Media?   @relation(fields: [ogImageId], references: [id])
+  noIndex         Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
+}
+
+model Redirect {
+  id          String   @id @default(cuid())
+  fromPath    String   @unique
+  toPath      String
+  statusCode  Int      @default(301)
+  createdAt   DateTime @default(now())
+}
+
+model Settings {
+  id    String @id @default(cuid())
+  key   String @unique // e.g. "site.email", "site.phone", "social.linkedin"
+  value String
+}
+
+// ──────────────────────────────────────────────────────────────
+// Media & galleries
+// ──────────────────────────────────────────────────────────────
+
+model Media {
+  id         String    @id @default(cuid())
+  url        String
+  altText    String?
+  width      Int?
+  height     Int?
+  mimeType   String?
+  galleryId  String?
+  gallery    Gallery?  @relation(fields: [galleryId], references: [id])
+  seoEntries SEO[]
+  createdAt  DateTime  @default(now())
+}
+
+model Gallery {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique // e.g. "solar-projects"
+  media     Media[]
+  createdAt DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────────────────────
+// Products & services (Facilit8, AssetPro, Genie, Solar, Consulting)
+// ──────────────────────────────────────────────────────────────
+
+enum ServiceKind {
+  PRODUCT
+  CONSULTING
+  SOLAR
+}
+
+model Product {
+  id                String      @id @default(cuid())
+  slug              String      @unique
+  name              String
+  kind              ServiceKind
+  eyebrow           String
+  tagline           String
+  valueProposition  String      @db.Text
+  heroStats         Json // { label: string; value: string }[]
+  features          Json // FeatureItem[]
+  architectureSteps Json // ArchitectureStep[]
+  benefits          Json // string[]
+  industries        Json // string[]
+  accent            String      @default("teal")
+  isPublished       Boolean     @default(false)
+  faqs              FAQ[]
+  testimonials      Testimonial[]
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  @@index([kind])
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+  question  String
+  answer    String   @db.Text
+  order     Int      @default(0)
+
+  @@index([productId])
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  quote     String   @db.Text
+  name      String
+  role      String
+  company   String
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id])
+  isFeatured Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ──────────────────────────────────────────────────────────────
+// Blog
+// ──────────────────────────────────────────────────────────────
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id             String     @id @default(cuid())
+  slug           String     @unique
+  title          String
+  excerpt        String
+  content        String     @db.Text
+  status         PostStatus @default(DRAFT)
+  authorId       String
+  author         User       @relation(fields: [authorId], references: [id])
+  categoryId     String
+  category       Category   @relation(fields: [categoryId], references: [id])
+  tags           Tag[]
+  coverImageId   String?
+  coverImage     Media?     @relation(fields: [coverImageId], references: [id])
+  readingMinutes Int        @default(5)
+  publishedAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([categoryId])
+  @@index([status, publishedAt])
+}
+
+model Category {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+model Tag {
+  id    String     @id @default(cuid())
+  name  String     @unique
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+// ──────────────────────────────────────────────────────────────
+// Careers
+// ──────────────────────────────────────────────────────────────
+
+enum JobType {
+  FULL_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum JobStatus {
+  OPEN
+  CLOSED
+}
+
+model Job {
+  id          String    @id @default(cuid())
+  title       String
+  department  String
+  location    String
+  type        JobType
+  status      JobStatus @default(OPEN)
+  summary     String
+  description String    @db.Text
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status])
+}
+
+// ──────────────────────────────────────────────────────────────
+// Contact
+// ──────────────────────────────────────────────────────────────
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  service   String
+  message   String        @db.Text
+  status    ContactStatus @default(NEW)
+  createdAt DateTime      @default(now())
+
+  @@index([status])
+}

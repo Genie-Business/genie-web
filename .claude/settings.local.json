@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"C:/Users/DELL/Downloads/threejs-skills-main.zip\" && ls \"C:/Users/DELL/Documents/Projects/genie\")",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
