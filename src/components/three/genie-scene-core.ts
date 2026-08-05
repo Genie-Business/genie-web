@@ -22,7 +22,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 const TEAL = new THREE.Color("#40C4DD");
 const TEAL_LIGHT = new THREE.Color("#8FE6F2"); // top of the ring stack — bright but still a colour, not near-white
 const TEAL_DEEP = new THREE.Color("#0E6B7D"); // base of the stack, close to the lamp
-const TEAL_RIM = new THREE.Color("#F0FDFF"); // thin fresnel rim highlight only — fine to be near-white in a *thin edge*
+const TEAL_RIM = new THREE.Color("#7FE3EF"); // fresnel rim highlight — bright teal, never white, even where fresnel saturates
 const GOLD = new THREE.Color("#E0A855");
 
 export interface GenieSceneHandle {
@@ -72,9 +72,9 @@ const smokeFragmentShader = /* glsl */ `
 
   void main() {
     vec3 viewDirection = normalize(cameraPosition - vWorldPosition);
-    float fresnel = pow(1.0 - clamp(dot(viewDirection, normalize(vNormal)), 0.0, 1.0), 2.2);
+    float fresnel = pow(1.0 - clamp(dot(viewDirection, normalize(vNormal)), 0.0, 1.0), 4.0);
     float shimmer = 0.85 + 0.15 * sin(uTime * 1.6 + uPhase);
-    vec3 color = mix(uColor, uGlowColor, fresnel) * shimmer;
+    vec3 color = mix(uColor, uGlowColor, fresnel * 0.6) * shimmer;
     float alpha = uOpacity * (0.72 + 0.28 * fresnel);
     gl_FragColor = vec4(color, alpha);
   }
@@ -162,8 +162,8 @@ function buildLamp(): THREE.Group {
   const bodyGeometry = new THREE.LatheGeometry(profile, 48);
   const bodyMaterial = new THREE.MeshStandardMaterial({
     color: 0x0f2a2e,
-    metalness: 0.85,
-    roughness: 0.28,
+    metalness: 0.6,
+    roughness: 0.45,
     emissive: 0x0b3138,
     emissiveIntensity: 0.35,
   });
@@ -302,7 +302,7 @@ function buildGenieFigure() {
 
   // A point light living inside the figure sells the "glowing from within"
   // read far more than emissive materials alone.
-  const innerLight = new THREE.PointLight(TEAL, 6, 5, 2);
+  const innerLight = new THREE.PointLight(TEAL, 1.1, 5, 2);
   innerLight.position.y = 1.6;
   group.add(innerLight);
 
@@ -381,7 +381,7 @@ export function createGenieScene(container: HTMLElement): GenieSceneHandle {
   rimLight.position.set(0, 3, -5);
   scene.add(rimLight);
 
-  const lampGlow = new THREE.PointLight(GOLD, 3, 4, 2);
+  const lampGlow = new THREE.PointLight(GOLD, 0.9, 4, 2);
   lampGlow.position.set(0, 0.6, 0.6);
   scene.add(lampGlow);
 
@@ -410,9 +410,9 @@ export function createGenieScene(container: HTMLElement): GenieSceneHandle {
   composer.addPass(new RenderPass(scene, camera));
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(container.clientWidth, container.clientHeight),
-    0.35,
-    0.45,
-    0.82
+    0.22,
+    0.4,
+    0.94
   );
   composer.addPass(bloomPass);
 
@@ -445,7 +445,7 @@ export function createGenieScene(container: HTMLElement): GenieSceneHandle {
       }
 
       rings.forEach((ring, i) => {
-        ring.material.uniforms.uTime.value = elapsed;
+        ring.material.uniforms.uTime!.value = elapsed;
         ring.mesh.rotation.z += dt * ring.baseRotSpeed * (i % 2 === 0 ? 1 : -1);
         ring.mesh.position.x = Math.sin(elapsed * 0.6 + ring.wobblePhase) * 0.05 * (1 - i / rings.length);
         ring.mesh.position.z = Math.cos(elapsed * 0.5 + ring.wobblePhase) * 0.05 * (1 - i / rings.length);
@@ -453,7 +453,7 @@ export function createGenieScene(container: HTMLElement): GenieSceneHandle {
 
       genieGroup.position.y += Math.sin(elapsed * 0.8) * 0.03;
 
-      (particles.material as THREE.ShaderMaterial).uniforms.uTime.value = elapsed;
+      (particles.material as THREE.ShaderMaterial).uniforms.uTime!.value = elapsed;
 
       if (hasEmerged) {
         pointerCurrent.x = THREE.MathUtils.lerp(pointerCurrent.x, pointerTarget.x, dt * 2.4);

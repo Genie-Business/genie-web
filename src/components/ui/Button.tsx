@@ -19,7 +19,7 @@ interface LinkButtonProps extends BaseProps {
   external?: boolean;
 }
 
-interface ActualButtonProps extends BaseProps, ButtonHTMLAttributes<HTMLButtonElement> {
+interface ActualButtonProps extends BaseProps, Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
   href?: undefined;
 }
 

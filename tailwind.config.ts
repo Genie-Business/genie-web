@@ -104,6 +104,8 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         "pulse-glow": "pulse-glow 3s ease-in-out infinite",
         marquee: "marquee 32s linear infinite",
+        "marquee-fast": "marquee 22s linear infinite",
+        "marquee-slow": "marquee 36s linear infinite",
       },
       transitionTimingFunction: {
         "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",

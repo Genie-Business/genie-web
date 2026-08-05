@@ -19,7 +19,7 @@ interface AnimatedCounterProps {
 function parseStat(raw: string): { prefix: string; target: number; suffix: string; decimals: number } | null {
   const match = raw.match(/^(\D*?)(\d+(?:\.\d+)?)(\D*)$/);
   if (!match) return null;
-  const [, prefix, numberStr, suffix] = match;
+  const [, prefix = "", numberStr = "", suffix = ""] = match;
   if (/\d/.test(suffix)) return null; // second number present — bail to static render
   const decimals = numberStr.includes(".") ? numberStr.split(".")[1]!.length : 0;
   return { prefix, target: parseFloat(numberStr), suffix, decimals };

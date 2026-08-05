@@ -19,9 +19,9 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export const SERVICES_NAV: NavLink[] = [
-  { label: "Facilit8", href: "/products/facilit8", description: "Facilities & maintenance management" },
-  { label: "AssetPro", href: "/products/assetpro", description: "Asset lifecycle & audit-ready reporting" },
-  { label: "Genie", href: "/products/genie", description: "AI workspace assistant" },
+  { label: "Facilit8", href: "/products/facilit8", description: "Professional trainers marketplace" },
+  { label: "AssetPro", href: "/products/assetpro", description: "Asset management & tracking" },
+  { label: "Genie", href: "/products/genie", description: "Wishlist marketplace" },
   { label: "Solar", href: "/solar", description: "Commercial, industrial & residential power" },
   { label: "Consulting", href: "/services/consulting", description: "Strategy, architecture & delivery" },
 ];

@@ -4,7 +4,10 @@
       "Bash(ls -la \"C:/Users/DELL/Downloads/threejs-skills-main.zip\" && ls \"C:/Users/DELL/Documents/Projects/genie\")",
       "Bash(git config *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(cp .env.example .env.local)",
+      "Bash(npm run *)",
+      "Bash(git check-ignore *)"
     ]
   }
 }

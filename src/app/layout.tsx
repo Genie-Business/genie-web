@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   description: SITE.description,
   keywords: [
     "GenieApps",
-    "facilities management software Africa",
-    "asset management software",
-    "AI workspace assistant",
+    "professional trainers marketplace",
+    "asset management and tracking software",
+    "wishlist marketplace",
     "solar EPC Nigeria",
     "enterprise IT consulting Africa",
   ],

@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const content = await getProduct("facilit8");
   if (!content) return {};
   return {
-    title: `${content.name} — Facilities & Maintenance Management`,
+    title: `${content.name} — ${content.eyebrow}`,
     description: content.valueProposition,
   };
 }

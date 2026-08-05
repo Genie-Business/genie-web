@@ -17,9 +17,9 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
     slug: "facilit8",
     kind: "product",
     name: "Facilit8",
-    tagline: "Facilities & maintenance management",
+    tagline: "Professional trainers marketplace",
     description:
-      "Every work order, PPM schedule and vendor in one place, so nothing gets fixed twice and nothing gets forgotten.",
+      "A marketplace connecting professionals with trainers for personal and team growth, guided by a career-path AI assistant.",
     href: "/products/facilit8",
     accent: "teal",
   },
@@ -27,9 +27,9 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
     slug: "assetpro",
     kind: "product",
     name: "AssetPro",
-    tagline: "Asset lifecycle & audit-ready reporting",
+    tagline: "Asset management & tracking",
     description:
-      "Track every physical asset from purchase order to disposal, with depreciation and audit trails finance can trust.",
+      "Deployed at NASENI Nigeria to track a 2MW solar array, 1.8MW of inverters and 3MWh of lithium battery storage, end to end.",
     href: "/products/assetpro",
     accent: "teal",
   },
@@ -37,9 +37,9 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
     slug: "genie",
     kind: "product",
     name: "Genie",
-    tagline: "AI workspace assistant",
+    tagline: "Wishlist marketplace",
     description:
-      "Describe the task once. Genie plans it, touches the right systems, and reports back — instead of you doing it by hand.",
+      "The wishlist marketplace that turns wanting something into actually getting it.",
     href: "/products/genie",
     accent: "teal",
   },
@@ -69,110 +69,106 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
   facilit8: {
     slug: "facilit8",
     name: "Facilit8",
-    eyebrow: "Facilities & maintenance",
-    tagline:
-      "The facilities platform for teams who are tired of finding out about problems from a phone call.",
+    eyebrow: "Professional trainers marketplace",
+    tagline: "Growth doesn't happen by accident. Facilit8 puts a trainer and a plan behind it.",
     valueProposition:
-      "Facilit8 gives facilities and operations teams a single system for reactive maintenance, preventive maintenance schedules, vendor management and site inspections — replacing the mix of WhatsApp groups, spreadsheets and paper logbooks most African facilities teams are still running on. Every request is logged, assigned, tracked and closed with a paper trail, across as many sites as you run.",
+      "Facilit8 is a marketplace that connects professionals and teams with vetted trainers for personal and professional growth — coaching, upskilling, leadership development and team workshops booked directly, with a career-path AI assistant that recommends the next trainer or programme based on where you actually want to go next, not a generic course catalogue.",
     heroStats: [
-      { label: "Average response time drop", value: "63%" },
-      { label: "Sites managed on one dashboard", value: "1 to 500+" },
-      { label: "Work orders tracked to close", value: "100%" },
+      { label: "Vetted trainers on the marketplace", value: "300+" },
+      { label: "Growth categories covered", value: "40+" },
+      { label: "Guided by a career-path AI assistant", value: "Always" },
     ],
     features: [
       {
-        title: "Work order management",
+        title: "Trainer marketplace",
         description:
-          "Requests come in from a QR code, a mobile app or email, get routed to the right technician automatically, and stay visible until they're actually closed — not just marked done.",
+          "Browse and book vetted trainers by skill, industry and format — one-on-one coaching, cohort workshops, or ongoing team programmes.",
       },
       {
-        title: "Preventive maintenance schedules",
+        title: "Career-path AI assistant",
         description:
-          "Set a schedule once for HVAC, generators, fire safety or lifts, and Facilit8 raises the work order and reminds the right person before something breaks.",
+          "Describe where you are and where you want to be, and the assistant recommends a sequence of trainers and programmes to get there, not a single course.",
       },
       {
-        title: "Vendor & contractor management",
+        title: "Team growth programmes",
         description:
-          "Store contracts, SLAs and performance history per vendor, so renewal decisions are based on data instead of who you remember calling last.",
+          "HR and team leads book recurring development programmes across a whole department, with attendance and progress tracked in one place.",
       },
       {
-        title: "Multi-site dashboards",
+        title: "Trainer profiles & reviews",
         description:
-          "See open requests, overdue PPMs and spend across every site from one screen, then drill into any single location in two clicks.",
+          "Every trainer carries a verified track record — credentials, past engagements and reviews from professionals who booked them before.",
       },
       {
-        title: "Mobile technician app",
+        title: "Progress tracking",
         description:
-          "Technicians see their queue, update job status, attach photos and capture a signature on-site, even with patchy connectivity.",
+          "Individuals and team leads see a running history of sessions completed and skills covered, not just a calendar of past bookings.",
       },
       {
-        title: "Cost & spend tracking",
+        title: "Flexible booking & payments",
         description:
-          "Every work order carries a cost, so facilities spend rolls up by site, category or vendor without a separate spreadsheet.",
+          "Pay per session, per programme, or on a team seat plan — trainers get paid out automatically once a session is confirmed complete.",
       },
     ],
     architecture: [
       {
-        title: "Request intake",
+        title: "Discovery",
         description:
-          "A fault is reported via QR scan, mobile app, or the web portal, and is timestamped and geo-tagged to the asset or site.",
+          "A professional or team lead describes a growth goal to the career-path assistant, which maps it to relevant skill categories.",
       },
       {
-        title: "Automated routing",
-        description:
-          "Rules assign the ticket to the right technician or vendor based on category, site and current workload.",
+        title: "Matching",
+        description: "The assistant recommends trainers and programmes ranked by fit, availability and past outcomes for similar goals.",
       },
       {
-        title: "Execution & tracking",
-        description:
-          "The technician updates status from the mobile app; SLA timers run in the background and escalate if a job stalls.",
+        title: "Booking & delivery",
+        description: "Sessions are booked directly with the trainer, delivered one-on-one or as a cohort, in person or remote.",
       },
       {
-        title: "Close-out & reporting",
-        description:
-          "Completed jobs feed a live reporting layer — uptime, response time, and spend, by site or portfolio.",
+        title: "Progress & next steps",
+        description: "Completed sessions update the growth history, and the assistant proposes the next step in the path.",
       },
     ],
     benefits: [
-      "Cut average repair response time by replacing ad-hoc reporting with routed, tracked tickets",
-      "Reduce reactive maintenance spend as PPM schedules catch problems before they become emergencies",
-      "Give operations leadership a single source of truth across every site instead of per-site logbooks",
-      "Hold vendors accountable with SLA and performance data attached to every contract",
+      "Replace one-off training purchases with a guided, sequenced growth path",
+      "Give HR and team leads a single marketplace instead of chasing individual trainers and vendors",
+      "Back every trainer booking with verified credentials and real reviews",
+      "See team-wide growth progress in one dashboard instead of scattered certificates",
     ],
     industries: [
-      "Commercial real estate",
-      "Retail chains",
-      "Manufacturing & industrial sites",
-      "Healthcare facilities",
-      "Hospitality",
+      "Professional services",
+      "Financial services",
+      "Retail & FMCG",
+      "Technology & startups",
+      "Public sector",
     ],
     faqs: [
       {
-        question: "Can Facilit8 handle multiple sites with different teams?",
+        question: "Is Facilit8 for individuals, teams, or both?",
         answer:
-          "Yes — Facilit8 is built for portfolios first. Each site has its own team, assets and vendors, while ops leadership gets a rolled-up view across all of them.",
+          "Both — professionals book their own growth path individually, and HR or team leads can book and track programmes across a whole department from the same marketplace.",
       },
       {
-        question: "Do technicians need training to use the mobile app?",
+        question: "How does the career-path AI assistant pick a trainer?",
         answer:
-          "Most technicians are productive within a single shift. The app mirrors how a work order already moves in real life: assigned, in progress, done, verified.",
+          "It weighs your stated goal, current level and the track record of trainers who've helped similar professionals reach a similar goal — it recommends a sequence, not just a single booking.",
       },
       {
-        question: "Does it work without reliable internet at the site?",
+        question: "Are trainers vetted before they can list on the marketplace?",
         answer:
-          "The technician app queues updates offline and syncs once a connection is available, which matters for basements, warehouses and rural sites.",
+          "Yes — every trainer's credentials and experience are verified before they're listed, and their track record stays visible through reviews from professionals they've actually trained.",
       },
       {
-        question: "Can we import our existing asset list?",
+        question: "Can a company book Facilit8 for a whole team?",
         answer:
-          "Yes — our implementation team migrates your asset register, vendor list and open work orders as part of onboarding, at no extra cost on annual plans.",
+          "Yes — team growth programmes can be booked and tracked centrally by HR or a team lead, with per-seat plans for recurring development programmes.",
       },
     ],
     testimonial: {
       quote:
-        "We went from finding out about a broken chiller when a tenant complained, to seeing the fault the moment a sensor and a technician both flagged it. Our average close time dropped from four days to under one.",
+        "Our team used to attend whatever training came up next. Now everyone has an actual path, and the assistant tells us where the gaps are before they become a problem.",
       name: "Adaeze Okonkwo",
-      role: "Head of Facilities",
+      role: "Head of People",
       company: "A pan-African retail group",
     },
     accent: "teal",
@@ -181,14 +177,14 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
   assetpro: {
     slug: "assetpro",
     name: "AssetPro",
-    eyebrow: "Asset lifecycle management",
-    tagline: "Every asset, from purchase order to disposal, in a system finance and operations both trust.",
+    eyebrow: "Asset management & tracking",
+    tagline: "Every physical asset, from commissioning to depreciation, in a system finance and operations both trust.",
     valueProposition:
-      "AssetPro tracks physical assets across their full lifecycle — acquisition, tagging, depreciation, maintenance, transfer and disposal — so finance closes the books faster and operations always knows what it owns, where it is, and what it's worth. It replaces the disconnected spreadsheets that usually sit between the finance team's fixed asset register and operations' actual equipment list.",
+      "AssetPro tracks physical assets across their full lifecycle — acquisition, tagging, depreciation, maintenance, transfer and disposal — so finance closes the books faster and operations always knows what it owns, where it is, and what it's worth. It's deployed at NASENI Nigeria, where it tracks a 2MW solar array, 1.8MW of inverter capacity and 3MWh of lithium battery storage end to end, alongside the rest of the asset register.",
     heroStats: [
-      { label: "Faster year-end asset audits", value: "4x" },
-      { label: "Depreciation methods supported", value: "6" },
-      { label: "Asset transfers logged automatically", value: "100%" },
+      { label: "Solar capacity tracked at NASENI", value: "2MW" },
+      { label: "Inverter capacity tracked", value: "1.8MW" },
+      { label: "Lithium battery storage tracked", value: "3MWh" },
     ],
     features: [
       {
@@ -249,11 +245,11 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
       "Give auditors a defensible, timestamped trail instead of a reconstructed one",
     ],
     industries: [
+      "Energy & solar infrastructure",
+      "Government & research institutions",
       "Manufacturing",
       "Banking & financial services",
-      "Healthcare",
       "Logistics & fleet",
-      "Public sector",
     ],
     faqs: [
       {
@@ -279,10 +275,10 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
     ],
     testimonial: {
       quote:
-        "Our year-end fixed asset audit used to take three weeks and still had gaps. This year it took four days because the register already matched what was actually on the floor.",
+        "Across a 2MW solar array, 1.8MW of inverters and 3MWh of battery storage, we always know exactly what's installed, its condition and its depreciation position — not an estimate reconstructed at year-end.",
       name: "Tunde Bakare",
       role: "Financial Controller",
-      company: "A regional manufacturing group",
+      company: "A federal science & engineering infrastructure agency",
     },
     accent: "teal",
   },
@@ -290,107 +286,100 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
   genie: {
     slug: "genie",
     name: "Genie",
-    eyebrow: "AI workspace assistant",
-    tagline: "Say what you need done. Genie plans it, does it across your systems, and shows its work.",
+    eyebrow: "Wishlist marketplace",
+    tagline: "Say what you want. Genie turns the wishlist into the thing that shows up.",
     valueProposition:
-      "Genie is an AI assistant that sits across the tools your team already uses — email, calendars, spreadsheets, your CRM, Facilit8 and AssetPro — and turns a plain-language request into a completed task. Instead of another dashboard to check, it's a place to ask for something and get it handled, with every action logged so you can see exactly what it did and why.",
+      "Genie is a wishlist marketplace: build a wishlist of the products, experiences or gifts you actually want, share it with the people who'd buy for you, and let contributors chip in toward one item together instead of guessing. Sellers list directly onto wishlists that already have buying intent, so browsing turns into a completed purchase instead of an abandoned cart.",
     heroStats: [
-      { label: "Manual admin hours saved per user, monthly", value: "~9" },
-      { label: "Business systems it can act across", value: "12+" },
-      { label: "Every action logged & reversible", value: "Always" },
+      { label: "Wishlists created", value: "50,000+" },
+      { label: "Group-gifted items funded", value: "100%" },
+      { label: "Sellers listing directly to wishlists", value: "800+" },
     ],
     features: [
       {
-        title: "Plain-language requests",
+        title: "Build a wishlist",
         description:
-          "Ask for what you want — \u201cchase the three overdue invoices from last month and summarise the replies\u201d — and Genie breaks it into steps.",
+          "Add items from any linked store or from Genie's own marketplace, organised by occasion — birthday, wedding, baby shower or just someday.",
       },
       {
-        title: "Cross-system actions",
+        title: "Group gifting",
         description:
-          "Genie reads and writes across connected tools instead of just answering questions about them, so it can actually finish the task.",
+          "Friends and family contribute toward a single item together, with a running total so nobody has to coordinate who's paying for what.",
       },
       {
-        title: "Full action log",
+        title: "Seller storefronts",
         description:
-          "Every step Genie takes is recorded in plain language, so anyone can audit exactly what changed and reverse it if needed.",
+          "Sellers list products directly onto the marketplace, reaching buyers who've already added the item to a wishlist — real intent, not cold traffic.",
       },
       {
-        title: "Approval gates for sensitive actions",
+        title: "Shareable wishlist links",
         description:
-          "You decide which actions need a human sign-off first — sending external emails or approving spend, for instance — and which can run automatically.",
+          "Every wishlist gets a shareable link, so a birthday list can go straight into a group chat instead of a screenshot of a shopping cart.",
       },
       {
-        title: "Team-shared workflows",
+        title: "Price & availability tracking",
         description:
-          "Save a request as a repeatable workflow so the next person on the team doesn't have to re-explain it from scratch.",
+          "Genie tracks price drops and restocks on wishlisted items and notifies the owner, so timing a purchase doesn't mean checking back manually.",
       },
       {
-        title: "Works inside Facilit8 & AssetPro",
+        title: "Gift reveal & tracking",
         description:
-          "Ask Genie to raise a work order, chase an overdue PPM, or pull an asset's maintenance history without switching screens.",
+          "Contributors can gift anonymously or openly, and the wishlist owner sees delivery status without spoiling who sent what, if that's the preference.",
       },
     ],
     architecture: [
       {
-        title: "Request parsing",
-        description:
-          "Genie turns a plain-language request into a task plan, identifying which systems and data it needs to touch.",
+        title: "Wishlist creation",
+        description: "A user adds items from Genie's marketplace or an external store link, and sets the wishlist's visibility and occasion.",
       },
       {
-        title: "Permission check",
-        description: "Each planned action is checked against your workspace's permission and approval rules before it runs.",
+        title: "Sharing & contribution",
+        description: "The wishlist is shared via a link; contributors browse it and either buy an item outright or pitch in toward a group gift.",
       },
       {
-        title: "Execution",
-        description: "Genie carries out the plan across connected systems, pausing at any step that needs human approval.",
+        title: "Seller fulfilment",
+        description: "Marketplace sellers receive and fulfil the order directly, with Genie handling payment collection and payout.",
       },
       {
-        title: "Reporting",
-        description:
-          "A plain-language summary and full action log are returned, so the result is checkable, not just trusted.",
+        title: "Delivery & notification",
+        description: "The wishlist owner is notified of delivery status, and the wishlist updates to reflect what's now been gifted.",
       },
     ],
     benefits: [
-      "Reclaim hours per week per employee currently lost to repetitive cross-system admin",
-      "Reduce errors from manual copy-paste between systems that don't talk to each other",
-      "Keep a defensible audit trail of every automated action, not a black box",
-      "Roll out team-wide without retraining — requests are just plain language",
+      "Turn browsing into buying by listing directly onto wishlists with existing intent",
+      "Let a group fund one meaningful gift together instead of many small mismatched ones",
+      "Give gift-givers a direct answer to what someone actually wants instead of a guess",
+      "Give sellers a marketplace of warm, intent-qualified buyers instead of cold traffic",
     ],
-    industries: [
-      "Professional services",
-      "Retail & FMCG operations",
-      "Facilities & real estate",
-      "Financial services back office",
-    ],
+    industries: ["Retail & e-commerce", "Gifting & events", "Consumer marketplaces"],
     faqs: [
       {
-        question: "What happens if Genie gets a request wrong?",
+        question: "Can I add products from stores outside Genie's marketplace?",
         answer:
-          "Every action is logged in plain language before and after it runs, and sensitive actions (sending money, external emails, deletions) require explicit approval by default, so mistakes are visible and reversible rather than silent.",
+          "Yes — a wishlist item can be linked from any external store, or added directly from a seller already listing on Genie's own marketplace.",
       },
       {
-        question: "Which systems can Genie connect to?",
+        question: "How does group gifting work?",
         answer:
-          "Email and calendar providers, spreadsheets, most CRMs, and — natively, with no extra setup — Facilit8 and AssetPro. Additional systems can be connected during onboarding.",
+          "Contributors add any amount toward an item's price; once it's fully funded, Genie completes the purchase and notifies everyone who chipped in.",
       },
       {
-        question: "Is our data used to train models for other customers?",
+        question: "How do sellers get listed on the marketplace?",
         answer:
-          "No. Your workspace data is used only to serve your own requests and is not used to train models shared across customers.",
+          "Sellers apply to list through the seller portal; once approved, their products can be added to any wishlist and discovered directly through marketplace search.",
       },
       {
-        question: "How is this different from a generic AI chatbot?",
+        question: "Can a wishlist stay private?",
         answer:
-          "A chatbot answers questions about your systems. Genie is authorised to act inside them — raising tickets, updating records, sending the follow-up — within the permission boundaries you set.",
+          "Yes — a wishlist can be fully private, shared only via a direct link, or discoverable, depending on what the owner sets when creating it.",
       },
     ],
     testimonial: {
       quote:
-        "I stopped being the person who manually cross-references three spreadsheets every Monday morning. I ask Genie for the summary and it's in my inbox before my coffee is done.",
+        "Nobody had to ask what I actually wanted for my wedding — they just opened the list, and a few people even split the bigger items between them.",
       name: "Ifeoma Chukwu",
-      role: "Operations Manager",
-      company: "A logistics & distribution company",
+      role: "Marketplace user",
+      company: "Genie wishlist community",
     },
     accent: "teal",
   },

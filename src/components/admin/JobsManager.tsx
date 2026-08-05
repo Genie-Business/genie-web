@@ -71,7 +71,8 @@ export function JobsManager({ initial }: { initial: JobRecord[] }) {
 
   function startEdit(job: JobRecord) {
     setEditingId(job.id);
-    const { id: _id, ...rest } = job;
+    const { id, ...rest } = job;
+    void id;
     setEditDraft(rest);
   }
 
