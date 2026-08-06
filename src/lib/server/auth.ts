@@ -38,7 +38,7 @@ export interface SessionPayload {
 // table, checked against a hashed password — see prisma/schema.prisma's
 // User model, which already has a `passwordHash` field waiting for it.
 const DEMO_CREDENTIALS = {
-  email: "admin@genieapps.africa",
+  email: "admin@genieapps.co",
   password: "genie-admin-2026",
   name: "Demo Admin",
   role: "Admin",

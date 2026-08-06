@@ -14,7 +14,7 @@ npm run dev
 
 Open `http://localhost:3000` for the site, `http://localhost:3000/admin` for the CMS.
 
-**Admin demo login:** `admin@genieapps.africa` / `genie-admin-2026` (pre-filled on the login form).
+**Admin demo login:** `admin@genieapps.co` / `genie-admin-2026` (pre-filled on the login form).
 
 > **This project was built without live internet access to the npm registry**, so `npm install` has not been run or verified end-to-end in the environment that produced it. Every file was hand-written against known-stable APIs and cross-checked repeatedly (import resolution, export names, Tailwind tokens, no client/server metadata conflicts, no unused imports — see "Verification performed" below), but treat your first `npm install && npm run dev` as the real first build and fix forward if anything surfaces. If something doesn't compile, it's most likely a version pin in `package.json` — bump the offending package and it should resolve.
 

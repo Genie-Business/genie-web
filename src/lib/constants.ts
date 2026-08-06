@@ -4,10 +4,10 @@ export const SITE = {
   name: "GenieApps Digital Solutions",
   shortName: "Genie",
   legalName: "GenieApps Digital Solutions Limited",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.genieapps.africa",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.genieapps.co",
   description:
     "GenieApps builds enterprise SaaS, runs technology consulting, and delivers solar power projects for Africa's most ambitious companies.",
-  email: "hello@genieapps.africa",
+  email: "partners@genieapps.co",
   phone: "+234 1 234 5678",
   address: "12 Adeola Odeku Street, Victoria Island, Lagos, Nigeria",
 } as const;

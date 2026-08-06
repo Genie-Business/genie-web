@@ -145,7 +145,7 @@ function seedData(): DBShape {
       {
         id: "user_demo_admin",
         name: "Demo Admin",
-        email: "admin@genieapps.africa",
+        email: "admin@genieapps.co",
         roleId: "role_admin",
         isActive: true,
         lastLoginAt: null,
