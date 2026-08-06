@@ -8,7 +8,9 @@
       "Bash(cp .env.example .env.local)",
       "Bash(npm run *)",
       "Bash(git check-ignore *)",
-      "Bash(git commit -m ' *)"
+      "Bash(git commit -m ' *)",
+      "Bash(curl -sI \"https://images.pexels.com/photos/19895867/pexels-photo-19895867.jpeg?cs=srgb&dl=pexels-thisisengineering-19895867.jpg&fm=jpg\")",
+      "Bash(curl -sI \"https://images.pexels.com/photos/30689114/pexels-photo-30689114.jpeg?cs=srgb&dl=pexels-ninthgrid-2149521550-30689114.jpg&fm=jpg\")"
     ]
   }
 }

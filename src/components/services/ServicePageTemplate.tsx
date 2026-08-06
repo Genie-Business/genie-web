@@ -1,4 +1,5 @@
 import { Check, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,9 +10,17 @@ import { cn } from "@/lib/utils";
 import type { ProductPageContent } from "@/types";
 import Link from "next/link";
 
+const TESTIMONIAL_PHOTOS: Record<string, string> = {
+  facilit8: "/images/photos/hero-portrait.jpg",
+  assetpro: "/images/photos/testimonial-assetpro.jpg",
+  genie: "/images/photos/hero-portrait.jpg",
+  consulting: "/images/photos/testimonial-cto.jpg",
+};
+
 export function ServicePageTemplate({ content }: { content: ProductPageContent }) {
   const accentText = content.accent === "gold" ? "text-gold-deep" : "text-teal-600";
   const accentBg = content.accent === "gold" ? "bg-gold-deep" : "bg-teal-500";
+  const testimonialPhoto = TESTIMONIAL_PHOTOS[content.slug] ?? "/images/photos/hero-portrait.jpg";
 
   return (
     <>
@@ -142,10 +151,21 @@ export function ServicePageTemplate({ content }: { content: ProductPageContent }
                 <p className="text-[15.5px] italic leading-relaxed text-slate-heading/85">
                   &ldquo;{content.testimonial.quote}&rdquo;
                 </p>
-                <p className="mt-4 text-[14px] font-bold text-slate-heading">{content.testimonial.name}</p>
-                <p className="text-[13.5px] text-slate">
-                  {content.testimonial.role}, {content.testimonial.company}
-                </p>
+                <div className="mt-5 flex items-center gap-3">
+                  <Image
+                    src={testimonialPhoto}
+                    alt={content.testimonial.name}
+                    width={44}
+                    height={44}
+                    className="size-11 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="text-[14px] font-bold text-slate-heading">{content.testimonial.name}</p>
+                    <p className="text-[13.5px] text-slate">
+                      {content.testimonial.role}, {content.testimonial.company}
+                    </p>
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>

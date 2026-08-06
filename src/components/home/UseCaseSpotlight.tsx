@@ -1,12 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-
-// Placeholder motion background — swap for real installation footage of the
-// NASENI deployment when available.
-const USE_CASE_VIDEO_URL =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_183428_ab5e672a-f608-4dcb-b319-f3e040f02e2d.mp4";
 
 const STATS = [
   { value: "2MW", label: "Solar panels installed" },
@@ -31,13 +27,12 @@ export function UseCaseSpotlight() {
 
         <Reveal delay={0.1}>
           <div className="relative min-h-[560px] overflow-hidden rounded-3xl md:min-h-[720px]">
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="absolute inset-0 h-full w-full object-cover"
-              src={USE_CASE_VIDEO_URL}
+            <Image
+              src="/images/photos/solar-consultant.jpg"
+              alt="A GenieApps solar consultant reviewing a panel"
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 

@@ -1,14 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
+import { Container } from "@/components/ui/Container";
 import { PillCTA } from "@/components/home/PillCTA";
 import { MarqueeRow, type MarqueeItem } from "@/components/home/MarqueeRow";
-
-// Placeholder motion background — swap HERO_VIDEO_URL for GenieApps/solar
-// footage whenever real b-roll is available. Everything else on this page
-// (copy, product cards, stats) is genuine GenieApps content.
-const HERO_VIDEO_URL =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_161253_c72b1869-400f-45ed-ac0c-52f68c2ed5bd.mp4";
 
 // Real GenieApps client names, each set in a different system font — a
 // "wall of recognizable names" effect without needing logo image assets.
@@ -23,56 +19,65 @@ const TRUSTED_BY: MarqueeItem[] = [
 
 export function Hero() {
   return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden bg-paper">
-      <div className="flex h-full flex-col px-4 pb-6 pt-[calc(var(--header-height)+16px)] sm:px-6">
-        <div className="relative w-full flex-1 overflow-hidden rounded-3xl">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 h-full w-full object-cover"
-            src={HERO_VIDEO_URL}
-          />
-          {/* Legibility scrim: content sits at the bottom, so lighten toward
-              the bottom rather than darken — the copy above is dark text. */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/85 via-white/10 to-transparent" />
+    <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+56px)] pb-24 md:pb-32">
+      <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
 
-          <div className="relative z-10 flex h-full flex-col items-start justify-end p-7 sm:p-10 md:p-12">
-            <Reveal delay={0.05}>
-              <h1
-                className="mb-4 max-w-2xl text-[clamp(2.2rem,6.5vw,4.25rem)] font-bold leading-[1.04] text-ink"
-                style={{ letterSpacing: "-0.03em" }}
-              >
-                Your business,
-                <br />
-                granted.
-              </h1>
-            </Reveal>
+      {/* Photo confined to the top right only — a small accent, not a
+          full-bleed background. */}
+      <Reveal
+        delay={0.1}
+        direction="right"
+        className="absolute right-5 top-[calc(var(--header-height)+24px)] z-0 hidden w-[190px] rotate-2 overflow-hidden rounded-2xl border-4 border-white shadow-card-hover sm:block sm:w-[230px] lg:right-10 lg:w-[280px]"
+      >
+        <Image
+          src="/images/photos/hero-portrait.jpg"
+          alt="A GenieApps team member"
+          width={560}
+          height={700}
+          className="h-auto w-full object-cover"
+          priority
+        />
+      </Reveal>
 
-            <Reveal delay={0.15}>
-              <p className="mb-8 max-w-md text-base leading-relaxed text-ink/70 md:text-lg">
-                GenieApps builds the software, runs the consulting, and powers the buildings behind
-                Africa&apos;s most ambitious companies — Facilit8, AssetPro and Genie, a full solar
-                division, and a consulting bench that stays through delivery.
-              </p>
-            </Reveal>
+      <Container className="relative">
+        <div className="max-w-2xl">
+          <Reveal>
+            <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
+              <span className="h-px w-7 bg-teal-500" />
+              GenieApps Digital Solutions
+            </div>
+          </Reveal>
 
-            <Reveal delay={0.25}>
+          <Reveal delay={0.08}>
+            <h1 className="mt-6 text-balance font-display text-[clamp(2.4rem,5.2vw,4.1rem)] font-bold leading-[1.04] tracking-tight text-slate-heading">
+              Enterprise software, solar power &amp; <span className="text-teal-500">wishes</span> granted at scale.
+            </h1>
+          </Reveal>
+
+          <Reveal delay={0.16}>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate md:text-[18px]">
+              GenieApps builds the software, runs the consulting, and powers the buildings behind
+              Africa&apos;s most ambitious companies — Facilit8, AssetPro and Genie, a full solar
+              division, and a consulting bench that stays through delivery.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.24}>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <PillCTA href="/contact" size="lg">
                 Get started
               </PillCTA>
-            </Reveal>
+            </div>
+          </Reveal>
 
-            <Reveal delay={0.4} className="mt-16 w-full max-w-md sm:mt-20">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-ink/40">
-                Trusted across industries
-              </p>
-              <MarqueeRow items={TRUSTED_BY} speed="marquee-fast" itemClassName="text-ink/55" />
-            </Reveal>
-          </div>
+          <Reveal delay={0.34} className="mt-14 max-w-lg">
+            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-slate-heading/40">
+              Trusted across industries
+            </p>
+            <MarqueeRow items={TRUSTED_BY} speed="marquee-fast" itemClassName="text-slate-heading/55" />
+          </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
