@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,23 +21,34 @@ export default async function CareersPage() {
     <>
       <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+64px)] pb-20">
         <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
-        <Container className="relative max-w-2xl">
-          <Reveal>
-            <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
-              <span className="h-px w-7 bg-teal-500" />
-              Careers
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-6 text-balance font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-slate-heading">
-              Build the systems African enterprise actually runs on.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-6 text-[17px] leading-relaxed text-slate">
-              Small teams, real production ownership, and products used by facilities and finance teams across the
-              continent every day.
-            </p>
+        <Container className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="max-w-2xl">
+            <Reveal>
+              <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
+                <span className="h-px w-7 bg-teal-500" />
+                Careers
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="mt-6 text-balance font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-slate-heading">
+                Build the systems African enterprise actually runs on.
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mt-6 text-[17px] leading-relaxed text-slate">
+                Small teams, real production ownership, and products used by facilities and finance teams across the
+                continent every day.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.15} direction="right" className="relative h-[300px] overflow-hidden rounded-xl3 shadow-card sm:h-[380px]">
+            <Image
+              src="/images/photos/hero-portrait.jpg"
+              alt="A member of the GenieApps team"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
           </Reveal>
         </Container>
       </section>

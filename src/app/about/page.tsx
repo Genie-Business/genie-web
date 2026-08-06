@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Target, Eye, HeartHandshake } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -35,26 +36,37 @@ export default function AboutPage() {
     <>
       <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+64px)] pb-24">
         <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
-        <Container className="relative max-w-3xl">
-          <Reveal>
-            <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
-              <span className="h-px w-7 bg-teal-500" />
-              About GenieApps
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="mt-6 text-balance font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-slate-heading">
-              Software, consulting and power — built by people who&apos;ve run all three.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-6 text-[17px] leading-relaxed text-slate">
-              GenieApps started from a simple observation: the same African enterprises buying facilities software
-              were also fighting diesel costs, and the same operations teams asking for a system of record were
-              also asking who could actually build it for them. Instead of picking one problem, we built the team
-              to handle all three — software, the consulting to scope it properly, and the solar power to keep it
-              running.
-            </p>
+        <Container className="relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <Reveal>
+              <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
+                <span className="h-px w-7 bg-teal-500" />
+                About GenieApps
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="mt-6 text-balance font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-slate-heading">
+                Software, consulting and power — built by people who&apos;ve run all three.
+              </h1>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="mt-6 text-[17px] leading-relaxed text-slate">
+                GenieApps started from a simple observation: the same African enterprises buying facilities software
+                were also fighting diesel costs, and the same operations teams asking for a system of record were
+                also asking who could actually build it for them. Instead of picking one problem, we built the team
+                to handle all three — software, the consulting to scope it properly, and the solar power to keep it
+                running.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.15} direction="right" className="relative h-[320px] overflow-hidden rounded-xl3 shadow-card sm:h-[420px]">
+            <Image
+              src="/images/photos/testimonial-colleagues.jpg"
+              alt="Members of the GenieApps team"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
           </Reveal>
         </Container>
       </section>
@@ -112,7 +124,16 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={0.1}>
             <SectionHeading eyebrow="Leadership" title="A team that stayed technical." />
-            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-slate">
+            <div className="relative mt-6 mb-6 h-[220px] overflow-hidden rounded-xl2 shadow-card">
+              <Image
+                src="/images/photos/testimonial-cto.jpg"
+                alt="A GenieApps engineering lead"
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="space-y-4 text-[15px] leading-relaxed text-slate">
               <p>
                 GenieApps is led by engineers and operators who still review architecture decisions and sit in on
                 client discovery calls — not a leadership team that graduated out of the technical work. That&apos;s

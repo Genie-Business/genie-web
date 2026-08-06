@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Building2, Factory, Home as HomeIcon } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -72,8 +73,14 @@ export default function SolarPage() {
               </div>
             </Reveal>
           </div>
-          <Reveal delay={0.15}>
-            <PanelPattern className="rounded-xl3 border border-slate-heading/10 bg-white p-4 shadow-card" />
+          <Reveal delay={0.15} direction="right" className="relative h-[320px] overflow-hidden rounded-xl3 shadow-card sm:h-[420px]">
+            <Image
+              src="/images/photos/solar-consultant.jpg"
+              alt="A GenieApps solar consultant reviewing a panel"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
+            />
           </Reveal>
         </Container>
       </section>
@@ -174,10 +181,21 @@ export default function SolarPage() {
               <p className="text-[15.5px] italic leading-relaxed text-slate-heading/85">
                 &ldquo;{SOLAR_TESTIMONIAL.quote}&rdquo;
               </p>
-              <p className="mt-4 text-[14px] font-bold text-slate-heading">{SOLAR_TESTIMONIAL.name}</p>
-              <p className="text-[13.5px] text-slate">
-                {SOLAR_TESTIMONIAL.role}, {SOLAR_TESTIMONIAL.company}
-              </p>
+              <div className="mt-5 flex items-center gap-3">
+                <Image
+                  src="/images/photos/testimonial-assetpro.jpg"
+                  alt={SOLAR_TESTIMONIAL.name}
+                  width={44}
+                  height={44}
+                  className="size-11 rounded-full object-cover"
+                />
+                <div>
+                  <p className="text-[14px] font-bold text-slate-heading">{SOLAR_TESTIMONIAL.name}</p>
+                  <p className="text-[13.5px] text-slate">
+                    {SOLAR_TESTIMONIAL.role}, {SOLAR_TESTIMONIAL.company}
+                  </p>
+                </div>
+              </div>
             </div>
           </Reveal>
         </Container>

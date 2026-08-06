@@ -21,25 +21,8 @@ export function Hero() {
     <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+56px)] pb-24 md:pb-32">
       <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
 
-      {/* Video confined to the top right only — a small accent, not a
-          full-bleed background. */}
-      <Reveal
-        delay={0.1}
-        direction="right"
-        className="absolute right-5 top-[calc(var(--header-height)+24px)] z-0 hidden w-[190px] rotate-2 overflow-hidden rounded-2xl border-4 border-white shadow-card-hover sm:block sm:w-[230px] lg:right-10 lg:w-[280px]"
-      >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="aspect-[4/5] h-auto w-full object-cover"
-          src="/videos/ai-brain.mp4"
-        />
-      </Reveal>
-
-      <Container className="relative">
-        <div className="max-w-2xl">
+      <Container className="relative grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
           <Reveal>
             <div className="flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em] text-teal-600">
               <span className="h-px w-7 bg-teal-500" />
@@ -76,6 +59,18 @@ export function Hero() {
             <MarqueeRow items={TRUSTED_BY} speed="marquee-fast" itemClassName="text-slate-heading/55" />
           </Reveal>
         </div>
+
+        {/* Video, right-aligned, matching the height of the text column. */}
+        <Reveal delay={0.15} direction="right" className="relative h-[420px] sm:h-[520px] lg:h-[640px]">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 h-full w-full rounded-3xl object-cover shadow-card-hover"
+            src="/videos/ai-brain.mp4"
+          />
+        </Reveal>
       </Container>
     </section>
   );
