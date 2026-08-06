@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "@/components/ui/Container";
 import { PillCTA } from "@/components/home/PillCTA";
@@ -22,20 +21,20 @@ export function Hero() {
     <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+56px)] pb-24 md:pb-32">
       <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
 
-      {/* Photo confined to the top right only — a small accent, not a
+      {/* Video confined to the top right only — a small accent, not a
           full-bleed background. */}
       <Reveal
         delay={0.1}
         direction="right"
         className="absolute right-5 top-[calc(var(--header-height)+24px)] z-0 hidden w-[190px] rotate-2 overflow-hidden rounded-2xl border-4 border-white shadow-card-hover sm:block sm:w-[230px] lg:right-10 lg:w-[280px]"
       >
-        <Image
-          src="/images/photos/hero-portrait.jpg"
-          alt="A GenieApps team member"
-          width={560}
-          height={700}
-          className="h-auto w-full object-cover"
-          priority
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="aspect-[4/5] h-auto w-full object-cover"
+          src="/videos/ai-brain.mp4"
         />
       </Reveal>
 

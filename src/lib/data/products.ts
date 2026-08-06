@@ -29,7 +29,7 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
     name: "AssetPro",
     tagline: "Asset management & tracking",
     description:
-      "Deployed at NASENI Nigeria to track a 2MW solar array, 1.8MW of inverters and 3MWh of lithium battery storage, end to end.",
+      "A full asset management and tracking deployment at NASENI Nigeria — every physical asset, from acquisition to disposal, audit-ready.",
     href: "/products/assetpro",
     accent: "teal",
   },
@@ -180,11 +180,11 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
     eyebrow: "Asset management & tracking",
     tagline: "Every physical asset, from commissioning to depreciation, in a system finance and operations both trust.",
     valueProposition:
-      "AssetPro tracks physical assets across their full lifecycle — acquisition, tagging, depreciation, maintenance, transfer and disposal — so finance closes the books faster and operations always knows what it owns, where it is, and what it's worth. It's deployed at NASENI Nigeria, where it tracks a 2MW solar array, 1.8MW of inverter capacity and 3MWh of lithium battery storage end to end, alongside the rest of the asset register.",
+      "AssetPro tracks physical assets across their full lifecycle — acquisition, tagging, depreciation, maintenance, transfer and disposal — so finance closes the books faster and operations always knows what it owns, where it is, and what it's worth. It's deployed as a full asset management and tracking solution at NASENI Nigeria, replacing the disconnected spreadsheets that used to sit between the fixed asset register and what's actually on the floor.",
     heroStats: [
-      { label: "Solar capacity tracked at NASENI", value: "2MW" },
-      { label: "Inverter capacity tracked", value: "1.8MW" },
-      { label: "Lithium battery storage tracked", value: "3MWh" },
+      { label: "Faster year-end asset audits", value: "4x" },
+      { label: "Depreciation methods supported", value: "6" },
+      { label: "Asset transfers logged automatically", value: "100%" },
     ],
     features: [
       {
@@ -275,7 +275,7 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
     ],
     testimonial: {
       quote:
-        "Across a 2MW solar array, 1.8MW of inverters and 3MWh of battery storage, we always know exactly what's installed, its condition and its depreciation position — not an estimate reconstructed at year-end.",
+        "Our year-end fixed asset audit used to take three weeks and still had gaps. This year it took four days because the register already matched what was actually on the floor.",
       name: "Tunde Bakare",
       role: "Financial Controller",
       company: "A federal science & engineering infrastructure agency",

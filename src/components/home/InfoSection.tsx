@@ -38,11 +38,11 @@ export function InfoSection() {
                 }}
               />
               <p className="relative max-w-xs text-2xl font-medium leading-snug text-white" style={{ letterSpacing: "-0.02em" }}>
-                Power, accounted for.
+                Every asset, accounted for.
               </p>
               <p className="relative max-w-sm text-base text-white/70">
-                AssetPro tracks the physical asset lifecycle — deployed at NASENI on a 2MW solar array,
-                1.8MW of inverter capacity and 3MWh of lithium battery storage, audit-ready end to end.
+                AssetPro tracks the physical asset lifecycle — acquisition to disposal — deployed as a
+                full asset management solution at NASENI Nigeria, audit-ready end to end.
               </p>
             </div>
           </Reveal>

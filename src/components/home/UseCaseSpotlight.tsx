@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -27,12 +26,13 @@ export function UseCaseSpotlight() {
 
         <Reveal delay={0.1}>
           <div className="relative min-h-[560px] overflow-hidden rounded-3xl md:min-h-[720px]">
-            <Image
-              src="/images/photos/solar-consultant.jpg"
-              alt="A GenieApps solar consultant reviewing a panel"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+              src="/videos/motion-graphic.mp4"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
 
@@ -41,8 +41,9 @@ export function UseCaseSpotlight() {
                 Solar &amp; Energy
               </h3>
               <p className="mb-8 max-w-md text-base text-white/80">
-                Our EPC division deployed a 2MW solar array, 1.8MW of inverter capacity and 3MWh of
-                lithium battery storage for NASENI Nigeria — designed, built and maintained in-house.
+                Our EPC division has designed, built and maintained a 2MW solar array, 1.8MW of
+                inverter capacity and 3MWh of lithium battery storage across commercial deployments —
+                in-house, start to finish.
               </p>
 
               <div className="mb-8 grid grid-cols-3 gap-4 border-t border-white/20 pt-6">
