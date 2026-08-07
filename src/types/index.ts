@@ -59,6 +59,10 @@ export interface ProductPageContent {
   faqs: FAQItem[];
   testimonial: Testimonial;
   accent: "teal" | "gold";
+  /** Optional background video for the page hero (e.g. /videos/facilit8.mp4). */
+  heroVideo?: string;
+  /** Optional product-specific logo, shown alongside the eyebrow in the hero. */
+  logoSrc?: string;
 }
 
 export interface BlogPost {

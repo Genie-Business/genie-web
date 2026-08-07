@@ -51,6 +51,7 @@ export const metadata: Metadata = {
     "asset management and tracking software",
     "wishlist marketplace",
     "solar EPC Nigeria",
+    "IoT prepaid energy meter",
     "enterprise IT consulting Africa",
   ],
   authors: [{ name: SITE.name }],

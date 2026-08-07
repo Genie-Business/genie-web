@@ -22,7 +22,17 @@
       "Bash(git branch *)",
       "Bash(git push *)",
       "Bash(curl -sI --max-time 5 https://github.com)",
-      "Bash(git fetch *)"
+      "Bash(git fetch *)",
+      "Bash(timeout 30 git push origin main)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(ls -la \"/c/Users/DELL/Documents/F8/Logos/f8-art-blue.ico\" \"/c/Users/DELL/Downloads/gift.mp4\" \"/c/Users/DELL/Downloads/asset management.mp4\" \"/c/Users/DELL/Downloads/facilitator.mp4\" 2>&1)",
+      "Bash(node _convert-logo.js)",
+      "Bash(rm -f _convert-logo.js _facilit8-icon.bmp)",
+      "Bash(mkdir -p public/videos)",
+      "Bash(cp \"/c/Users/DELL/Downloads/gift.mp4\" public/videos/genie-gift.mp4)",
+      "Bash(cp \"/c/Users/DELL/Downloads/asset management.mp4\" public/videos/assetpro.mp4)",
+      "Bash(cp \"/c/Users/DELL/Downloads/facilitator.mp4\" public/videos/facilit8.mp4)",
+      "Bash(rm -f \"C:/Users/DELL/Documents/Projects/genie/.data/db.json\")"
     ]
   }
 }

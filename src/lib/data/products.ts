@@ -54,6 +54,16 @@ export const SERVICES_SUMMARY: ServiceSummary[] = [
     accent: "gold",
   },
   {
+    slug: "smeter",
+    kind: "product",
+    name: "Smeter",
+    tagline: "IoT energy management",
+    description:
+      "A screenless prepaid meter and off-grid solar monitor — one app for tenant recharge, landlord settlement and homeowner battery visibility.",
+    href: "/products/smeter",
+    accent: "gold",
+  },
+  {
     slug: "consulting",
     kind: "consulting",
     name: "Consulting",
@@ -172,6 +182,8 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
       company: "A pan-African retail group",
     },
     accent: "teal",
+    heroVideo: "/videos/facilit8.mp4",
+    logoSrc: "/logo/facilit8-logo.png",
   },
 
   assetpro: {
@@ -281,6 +293,7 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
       company: "A federal science & engineering infrastructure agency",
     },
     accent: "teal",
+    heroVideo: "/videos/assetpro.mp4",
   },
 
   genie: {
@@ -382,6 +395,7 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
       company: "Genie wishlist community",
     },
     accent: "teal",
+    heroVideo: "/videos/genie-gift.mp4",
   },
 
   consulting: {
@@ -483,6 +497,107 @@ export const PRODUCTS: Record<string, ProductPageContent> = {
       name: "Chinedu Eze",
       role: "Chief Technology Officer",
       company: "A tier-one financial services group",
+    },
+    accent: "gold",
+  },
+
+  smeter: {
+    slug: "smeter",
+    name: "Smeter",
+    eyebrow: "IoT energy management",
+    tagline: "The prepaid meter, rebuilt without the screen that keeps breaking.",
+    valueProposition:
+      "Smeter is a screenless IoT energy management system for both grid-tied apartments and off-grid solar installations. Removing the physical LCD and keypad — the two most common points of mechanical failure and tampering on a prepaid meter — shifts the entire control plane to a high-fidelity mobile app, communicating over NB-IoT/GSM for cloud sync and BLE for local, offline interaction. One embedded IoT core serves three audiences at once: simplified prepaid recharge for tenants, automated revenue settlement for landlords, and real-time battery/solar visibility for off-grid homeowners.",
+    heroStats: [
+      { label: "Physical failure points removed", value: "Screen + keypad" },
+      { label: "Connectivity", value: "NB-IoT/GSM + BLE" },
+      { label: "Control plane", value: "100% mobile app" },
+    ],
+    features: [
+      {
+        title: "Screenless digital gatekeeper",
+        description:
+          "No LCD, no keypad — the two parts of a prepaid meter most likely to fail mechanically or get tampered with are simply not there to break.",
+      },
+      {
+        title: "High-fidelity mobile app",
+        description:
+          "Every interaction a screen and keypad used to handle — balance, recharge, alerts, history — moves to a native mobile app tenants and homeowners already carry.",
+      },
+      {
+        title: "NB-IoT/GSM cloud sync",
+        description:
+          "The embedded core reports usage and status over cellular IoT connectivity, so landlords and platform operators see live data without a site visit.",
+      },
+      {
+        title: "BLE local pairing",
+        description:
+          "Bluetooth Low Energy handles setup, firmware updates and offline interaction directly with the unit when a cellular connection isn't available.",
+      },
+      {
+        title: "Automated landlord settlement",
+        description:
+          "Tenant recharges settle to the landlord automatically, replacing manual debt recovery and the delay of chasing down utility payments by hand.",
+      },
+      {
+        title: "Solar & battery visibility",
+        description:
+          "Off-grid homeowners get real-time state-of-charge, solar harvest and source-switching data that used to require professional-grade industrial equipment.",
+      },
+    ],
+    architecture: [
+      {
+        title: "Sensing & switching",
+        description: "The embedded IoT core meters live grid or solar draw and can remotely connect or disconnect supply.",
+      },
+      {
+        title: "Connectivity",
+        description: "Usage and status sync to the cloud over NB-IoT/GSM, with BLE available for local, offline interaction.",
+      },
+      {
+        title: "App control plane",
+        description: "Tenants, landlords and homeowners each see a role-specific view — balance and recharge, settlement, or battery/solar health.",
+      },
+      {
+        title: "Settlement & alerts",
+        description: "Recharges settle automatically to the right party, and low-balance, low-battery or tamper alerts push straight to the app.",
+      },
+    ],
+    benefits: [
+      "Remove the two most common hardware failure points on a prepaid meter entirely",
+      "Give off-grid solar homeowners real-time battery and harvest visibility without industrial monitoring gear",
+      "Automate landlord revenue settlement instead of manual sub-meter debt recovery",
+      "Cut tampering and bypass risk that targets exposed physical LCDs and keypads",
+    ],
+    industries: ["Residential landlords & estates", "Off-grid & hybrid solar homeowners", "Real estate & property management"],
+    faqs: [
+      {
+        question: "What happens if a tenant doesn't have a smartphone?",
+        answer:
+          "Smeter is built app-first because that's where the reliability and cost gains come from, but landlord-assisted recharge and USSD-style fallbacks are part of the rollout plan for tenants without a compatible device.",
+      },
+      {
+        question: "How does Smeter work without a screen if the network is down?",
+        answer:
+          "BLE handles local, offline interaction directly with the unit — recharge and status can still be applied at close range even without a live NB-IoT/GSM connection, which then syncs once connectivity returns.",
+      },
+      {
+        question: "Does Smeter work for pure off-grid solar homes with no grid connection at all?",
+        answer:
+          "Yes — the same embedded core and app monitor battery state-of-charge, solar harvest and source-switching for off-grid and hybrid installations, not just grid-tied prepaid metering.",
+      },
+      {
+        question: "How does landlord settlement actually work?",
+        answer:
+          "Tenant recharges are collected through the app and settled to the landlord's account automatically on a set schedule, removing the manual chase-and-collect cycle around sub-metered utility payments.",
+      },
+    ],
+    testimonial: {
+      quote:
+        "We stopped budgeting for replacement keypads every quarter, and I stopped manually chasing tenants for recharge receipts — the settlement just shows up.",
+      name: "Emeka Nwosu",
+      role: "Property Operations Manager",
+      company: "A Lagos residential estate management firm",
     },
     accent: "gold",
   },

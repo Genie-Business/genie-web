@@ -15,6 +15,7 @@ const TESTIMONIAL_PHOTOS: Record<string, string> = {
   assetpro: "/images/photos/testimonial-assetpro.jpg",
   genie: "/images/photos/hero-portrait.jpg",
   consulting: "/images/photos/testimonial-cto.jpg",
+  smeter: "/images/photos/testimonial-colleagues.jpg",
 };
 
 export function ServicePageTemplate({ content }: { content: ProductPageContent }) {
@@ -26,8 +27,27 @@ export function ServicePageTemplate({ content }: { content: ProductPageContent }
     <>
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden bg-ink-radial pt-[calc(var(--header-height)+64px)] pb-20">
-        <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
+        {content.heroVideo ? (
+          <>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 h-full w-full object-cover"
+              src={content.heroVideo}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-white/80" />
+          </>
+        ) : (
+          <div className="bg-circuit-grid mask-radial-fade pointer-events-none absolute inset-0" />
+        )}
         <Container className="relative">
+          {content.logoSrc && (
+            <Reveal className="mb-6">
+              <Image src={content.logoSrc} alt={`${content.name} logo`} width={40} height={40} className="h-10 w-auto" />
+            </Reveal>
+          )}
           <Reveal>
             <div className={cn("flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.16em]", accentText)}>
               <span className={cn("h-px w-7", accentBg)} />

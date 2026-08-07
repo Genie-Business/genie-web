@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Boxes, Sparkles, Sun, Users } from "lucide-react";
+import { ArrowUpRight, Building2, Boxes, Sparkles, Sun, Gauge, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { SERVICES_SUMMARY } from "@/lib/data/products";
 
 export const metadata: Metadata = {
-  title: "Services — Products, Consulting & Solar",
+  title: "Services — Products, Consulting, Solar & IoT",
   description:
-    "Everything GenieApps offers in one place: Facilit8, AssetPro and Genie software, technology consulting, and the solar division.",
+    "Everything GenieApps offers in one place: Facilit8, AssetPro, Genie and Smeter software, technology consulting, and the solar division.",
   alternates: { canonical: "/services" },
 };
 
-const ICONS = { facilit8: Building2, assetpro: Boxes, genie: Sparkles, solar: Sun, consulting: Users };
+const ICONS = { facilit8: Building2, assetpro: Boxes, genie: Sparkles, solar: Sun, smeter: Gauge, consulting: Users };
 
 export default function ServicesPage() {
   return (
@@ -29,12 +29,12 @@ export default function ServicesPage() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 className="mt-6 max-w-2xl text-balance font-display text-[clamp(2.1rem,4.6vw,3.4rem)] font-bold leading-[1.08] text-slate-heading">
-              Software, consulting and solar — under one accountable team.
+              Software, IoT, consulting and solar — under one accountable team.
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate">
-              Five services, five dedicated teams, one company that stands behind all of them. Pick one, or let us
+              Six services, six dedicated teams, one company that stands behind all of them. Pick one, or let us
               show you where they overlap.
             </p>
           </Reveal>

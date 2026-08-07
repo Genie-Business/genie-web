@@ -23,6 +23,7 @@ export const SERVICES_NAV: NavLink[] = [
   { label: "AssetPro", href: "/products/assetpro", description: "Asset management & tracking" },
   { label: "Genie", href: "/products/genie", description: "Wishlist marketplace" },
   { label: "Solar", href: "/solar", description: "Commercial, industrial & residential power" },
+  { label: "Smeter", href: "/products/smeter", description: "IoT energy management" },
   { label: "Consulting", href: "/services/consulting", description: "Strategy, architecture & delivery" },
 ];
 

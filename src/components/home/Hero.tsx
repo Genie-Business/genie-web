@@ -39,8 +39,8 @@ export function Hero() {
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-slate md:text-[18px]">
               GenieApps builds the software, runs the consulting, and powers the buildings behind
-              Africa&apos;s most ambitious companies — Facilit8, AssetPro and Genie, a full solar
-              division, and a consulting bench that stays through delivery.
+              Africa&apos;s most ambitious companies — Facilit8, AssetPro, Genie and Smeter, a full
+              solar division, and a consulting bench that stays through delivery.
             </p>
           </Reveal>
 
