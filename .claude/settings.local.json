@@ -32,7 +32,8 @@
       "Bash(cp \"/c/Users/DELL/Downloads/gift.mp4\" public/videos/genie-gift.mp4)",
       "Bash(cp \"/c/Users/DELL/Downloads/asset management.mp4\" public/videos/assetpro.mp4)",
       "Bash(cp \"/c/Users/DELL/Downloads/facilitator.mp4\" public/videos/facilit8.mp4)",
-      "Bash(rm -f \"C:/Users/DELL/Documents/Projects/genie/.data/db.json\")"
+      "Bash(rm -f \"C:/Users/DELL/Documents/Projects/genie/.data/db.json\")",
+      "Bash(timeout 60 git push origin main)"
     ]
   }
 }

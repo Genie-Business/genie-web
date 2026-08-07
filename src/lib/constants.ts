@@ -8,8 +8,8 @@ export const SITE = {
   description:
     "GenieApps builds enterprise SaaS, runs technology consulting, and delivers solar power projects for Africa's most ambitious companies.",
   email: "partners@genieapps.co",
-  phone: "+234 1 234 5678",
-  address: "12 Adeola Odeku Street, Victoria Island, Lagos, Nigeria",
+  phone: "+234 810 663 6335",
+  address: "21A Onitunere, Yaba, Lagos, Nigeria",
 } as const;
 
 export const SOCIAL_LINKS = [
