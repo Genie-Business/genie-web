@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Services — Products, Consulting & Solar",
   description:
     "Everything GenieApps offers in one place: Facilit8, AssetPro and Genie software, technology consulting, and the solar division.",
+  alternates: { canonical: "/services" },
 };
 
 const ICONS = { facilit8: Building2, assetpro: Boxes, genie: Sparkles, solar: Sun, consulting: Users };

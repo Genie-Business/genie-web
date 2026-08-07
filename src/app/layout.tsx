@@ -4,8 +4,26 @@ import { Unbounded, Inter } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScroll";
-import { SITE } from "@/lib/constants";
+import { SITE, SOCIAL_LINKS } from "@/lib/constants";
 import "./globals.css";
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/logo/logo-horizontal.png`,
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address,
+    addressCountry: "NG",
+  },
+  sameAs: SOCIAL_LINKS.map((link) => link.href),
+};
 
 const unbounded = Unbounded({
   subsets: ["latin"],
@@ -73,6 +91,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${inter.variable}`}>
       <body className="font-sans">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <SmoothScrollProvider />
         <Navbar />
         <main>{children}</main>

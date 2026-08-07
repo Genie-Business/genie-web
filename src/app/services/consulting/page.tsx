@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `${content.name} — Strategy, Architecture & Delivery`,
     description: content.valueProposition,
+    alternates: { canonical: "/services/consulting" },
   };
 }
 

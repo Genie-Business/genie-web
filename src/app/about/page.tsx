@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "GenieApps builds enterprise software, runs technology consulting and delivers solar power projects for African companies.",
+  alternates: { canonical: "/about" },
 };
 
 const VALUES = [

@@ -8,6 +8,7 @@ import { formatDate } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Notes on facilities management, solar, asset management and AI from the GenieApps team.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogIndexPage() {

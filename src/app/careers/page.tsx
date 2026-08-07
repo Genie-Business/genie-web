@@ -12,6 +12,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Careers",
   description: "Open roles at GenieApps across engineering, solar, design, consulting and commercial.",
+  alternates: { canonical: "/careers" },
 };
 
 export default async function CareersPage() {

@@ -174,6 +174,21 @@ export function ServicePageTemplate({ content }: { content: ProductPageContent }
 
       {/* ---------- FAQs ---------- */}
       <section id="faqs" className="bg-paper-raised py-24 md:py-28">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: content.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            }),
+          }}
+        />
         <Container className="max-w-3xl">
           <SectionHeading eyebrow="FAQ" title={`Common questions about ${content.name}.`} />
           <div className="mt-12">

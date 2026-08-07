@@ -7,8 +7,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const content = await getProduct("assetpro");
   if (!content) return {};
   return {
-    title: `${content.name} — Asset Lifecycle & Audit-Ready Reporting`,
+    title: `${content.name} — ${content.eyebrow}`,
     description: content.valueProposition,
+    alternates: { canonical: "/products/assetpro" },
   };
 }
 

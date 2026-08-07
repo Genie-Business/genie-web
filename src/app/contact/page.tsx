@@ -8,6 +8,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with GenieApps about Facilit8, AssetPro, Genie, solar, or a consulting engagement.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

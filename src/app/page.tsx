@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Enterprise SaaS, Consulting & Solar in Africa",
   description:
     "GenieApps builds enterprise SaaS (Facilit8, AssetPro, Genie), runs technology consulting, and delivers solar power projects across Africa.",
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {

@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { getBlogPosts, getBlogPost } from "@/lib/server/store";
 import { formatDate } from "@/lib/utils";
+import { SITE } from "@/lib/constants";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { title: post.title, description: post.excerpt, type: "article", publishedTime: post.date },
   };
 }
@@ -35,8 +37,24 @@ export default async function BlogPostPage({ params }: Props) {
   const allPosts = await getBlogPosts();
   const otherPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 2);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    author: { "@type": "Person", name: post.author, jobTitle: post.authorRole },
+    publisher: { "@type": "Organization", name: SITE.name, logo: { "@type": "ImageObject", url: `${SITE.url}/logo/logo-horizontal.png` } },
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
+  };
+
   return (
     <article className="bg-paper pt-[calc(var(--header-height)+48px)] pb-28">
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Container className="max-w-3xl">
         <Reveal>
           <Link href="/blog" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-teal-600 hover:text-teal-700">

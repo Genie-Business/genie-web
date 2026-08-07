@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   title: "Solar — Commercial, Industrial & Residential Power",
   description:
     "Solar and battery systems designed against real load data, installed by our own EPC teams, and maintained after commissioning.",
+  alternates: { canonical: "/solar" },
 };
 
 const SEGMENT_ICONS = { commercial: Building2, industrial: Factory, residential: HomeIcon };
@@ -203,6 +204,21 @@ export default function SolarPage() {
 
       {/* FAQs */}
       <section className="bg-paper py-24 md:py-28">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: SOLAR_FAQS.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            }),
+          }}
+        />
         <Container className="max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Common questions about going solar." />
           <div className="mt-12">
