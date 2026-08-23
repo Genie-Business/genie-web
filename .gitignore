@@ -46,3 +46,9 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Claude Code local settings — accumulates machine-wide permission grants
+# across every project worked on in this session history, which has
+# included real secrets (DB connection strings, API tokens) from other
+# projects. Never belongs in a shared repo.
+.claude/settings.local.json
