@@ -17,10 +17,10 @@ export default async function AdminUsersPage() {
       <div className="mt-4 flex items-start gap-3 rounded-xl2 border border-gold/40 bg-gold/10 p-4">
         <Info className="mt-0.5 size-4 shrink-0 text-gold-deep" />
         <p className="text-[13.5px] leading-relaxed text-slate-heading/80">
-          This admin currently runs on a single shared demo login (see README), so the roles below are
-          illustrative of the intended access model rather than actively enforced per-user yet. Once real
-          per-user auth is connected to a database, each user&apos;s role will actually gate what they can do
-          in this dashboard.
+          This admin currently runs on three shared demo logins, one per role (see README), so the roles
+          below are illustrative of the intended access model rather than actively enforced yet — any of the
+          three accounts can reach every page here. Once real per-user auth is connected to a database, each
+          user&apos;s role will actually gate what they can do in this dashboard.
         </p>
       </div>
 

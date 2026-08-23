@@ -107,6 +107,13 @@ const DEMO_ROLE_EDITOR: Role = {
   permissions: ["products:write", "blog:write", "testimonials:write", "careers:write", "messages:write"],
 };
 
+const DEMO_ROLE_VIEWER: Role = {
+  id: "role_viewer",
+  name: "Viewer",
+  description: "Read-only access to every CMS section — for stakeholders who need visibility without edit rights.",
+  permissions: [],
+};
+
 function seedData(): DBShape {
   const testimonials: TestimonialRecord[] = HOME_TESTIMONIALS.map((t, i) => ({
     ...t,
@@ -150,8 +157,24 @@ function seedData(): DBShape {
         isActive: true,
         lastLoginAt: null,
       },
+      {
+        id: "user_demo_editor",
+        name: "Demo Editor",
+        email: "editor@genieapps.co",
+        roleId: "role_editor",
+        isActive: true,
+        lastLoginAt: null,
+      },
+      {
+        id: "user_demo_viewer",
+        name: "Demo Viewer",
+        email: "viewer@genieapps.co",
+        roleId: "role_viewer",
+        isActive: true,
+        lastLoginAt: null,
+      },
     ],
-    roles: [DEMO_ROLE_ADMIN, DEMO_ROLE_EDITOR],
+    roles: [DEMO_ROLE_ADMIN, DEMO_ROLE_EDITOR, DEMO_ROLE_VIEWER],
   };
 }
 

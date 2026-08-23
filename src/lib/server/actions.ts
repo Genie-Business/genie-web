@@ -25,7 +25,7 @@ export async function loginAction(
 
   const token = await createSessionToken(email, password);
   if (!token) {
-    return { error: "That email or password doesn't match our demo account. See the hint below the form." };
+    return { error: "That email or password doesn't match any demo account. See the hint below the form." };
   }
 
   (await cookies()).set(SESSION_COOKIE_NAME, token, {

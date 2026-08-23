@@ -5,9 +5,9 @@
  * for — that needs a real user table (see the User model in
  * prisma/schema.prisma) and a provisioned database, neither of which
  * exist in this build. What's here is a genuinely working, but
- * single-shared-credential, cookie-based session:
+ * shared-credential, cookie-based session:
  *
- *   - One demo account (see DEMO_CREDENTIALS below).
+ *   - Three demo accounts, one per role (see DEMO_ACCOUNTS below).
  *   - A signed session cookie (HMAC-SHA256 over a JSON payload — a
  *     hand-rolled JWT-alike, no external dependency) verified with the
  *     Web Crypto API, which is available in both the Node.js runtime
@@ -34,15 +34,29 @@ export interface SessionPayload {
   exp: number; // unix seconds
 }
 
-// Single demo account. In the real system this becomes a row in the User
-// table, checked against a hashed password — see prisma/schema.prisma's
-// User model, which already has a `passwordHash` field waiting for it.
-const DEMO_CREDENTIALS = {
-  email: "admin@genieapps.co",
-  password: "genie-admin-2026",
-  name: "Demo Admin",
-  role: "Admin",
-};
+// Demo accounts. In the real system these become rows in the User table,
+// checked against a hashed password — see prisma/schema.prisma's User
+// model, which already has a `passwordHash` field waiting for it.
+const DEMO_ACCOUNTS = [
+  {
+    email: "admin@genieapps.co",
+    password: "genie-admin-2026",
+    name: "Demo Admin",
+    role: "Admin",
+  },
+  {
+    email: "editor@genieapps.co",
+    password: "genie-editor-2026",
+    name: "Demo Editor",
+    role: "Editor",
+  },
+  {
+    email: "viewer@genieapps.co",
+    password: "genie-viewer-2026",
+    name: "Demo Viewer",
+    role: "Viewer",
+  },
+];
 
 function getSecret(): string {
   const secret = process.env.AUTH_SECRET;
@@ -91,13 +105,15 @@ async function verify(payload: string, signature: string): Promise<boolean> {
 /** Checks the demo credentials and, if valid, returns a signed session
  *  cookie value. Returns null on invalid credentials. */
 export async function createSessionToken(email: string, password: string): Promise<string | null> {
-  if (email.toLowerCase() !== DEMO_CREDENTIALS.email || password !== DEMO_CREDENTIALS.password) {
-    return null;
-  }
+  const account = DEMO_ACCOUNTS.find(
+    (a) => a.email === email.toLowerCase() && a.password === password
+  );
+  if (!account) return null;
+
   const payload: SessionPayload = {
-    sub: DEMO_CREDENTIALS.email,
-    name: DEMO_CREDENTIALS.name,
-    role: DEMO_CREDENTIALS.role,
+    sub: account.email,
+    name: account.name,
+    role: account.role,
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
   };
   const payloadB64 = base64UrlEncode(new TextEncoder().encode(JSON.stringify(payload)));
@@ -124,7 +140,15 @@ export async function verifySessionToken(token: string | undefined): Promise<Ses
   }
 }
 
+// Pre-fills the login form — defaults to the Admin account.
 export const DEMO_CREDENTIALS_HINT = {
-  email: DEMO_CREDENTIALS.email,
-  password: DEMO_CREDENTIALS.password,
+  email: DEMO_ACCOUNTS[0]!.email,
+  password: DEMO_ACCOUNTS[0]!.password,
 };
+
+// Every demo account, for reference (e.g. README, a "switch account" hint).
+export const DEMO_ACCOUNTS_HINT = DEMO_ACCOUNTS.map(({ email, password, role }) => ({
+  email,
+  password,
+  role,
+}));

@@ -14,7 +14,15 @@ npm run dev
 
 Open `http://localhost:3000` for the site, `http://localhost:3000/admin` for the CMS.
 
-**Admin demo login:** `admin@genieapps.co` / `genie-admin-2026` (pre-filled on the login form).
+**Demo logins** (all shown on the login form itself — tap one to fill it in):
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@genieapps.co` | `genie-admin-2026` |
+| Editor | `editor@genieapps.co` | `genie-editor-2026` |
+| Viewer | `viewer@genieapps.co` | `genie-viewer-2026` |
+
+Roles are modelled (see "Users & roles" in the admin sidebar) but not yet enforced per-account — every one of these three accounts can currently reach every admin page. Real enforcement needs the per-user auth described below.
 
 > **This project was built without live internet access to the npm registry**, so `npm install` has not been run or verified end-to-end in the environment that produced it. Every file was hand-written against known-stable APIs and cross-checked repeatedly (import resolution, export names, Tailwind tokens, no client/server metadata conflicts, no unused imports — see "Verification performed" below), but treat your first `npm install && npm run dev` as the real first build and fix forward if anything surfaces. If something doesn't compile, it's most likely a version pin in `package.json` — bump the offending package and it should resolve.
 
